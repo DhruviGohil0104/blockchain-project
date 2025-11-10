@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Descholar Fund</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Load ethers as ES module and expose globally -->
+  <script type="module">
+    import { ethers } from 'https://cdn.jsdelivr.net/npm/ethers@5.7.2/+esm';
+    window.ethers = ethers;
+  </script>
+
+  <!-- Confetti library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Your JS files (must be modules) -->
+  <script type="module" src="./contract.js" defer></script>
+  <script type="module" src="./app.js" defer></script>
+</head>
+
+<body>
+  <div class="container">
+    <!-- LEFT PANEL -->
+    <div class="left">
+      <div class="overlay"></div>
+      <div class="left-content">
+        <h2>SAIL INNOVATION HUB <br/>Scholarship Funding</h2>
+        <h4>Donate to give a life a better future</h4>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right">
+      <div class="form-wrapper">
+        <div class="logo"><img src="./image/logo.jpg" width="70px" /></div>
+
+        <div class="header">
+          <h3>Scholarship Funding dApp</h3>
+          <p><em>Connect your wallet and donate to students in need</em></p>
+          <p id="accountDisplay">Wallet not connected</p>
+          <p id="balanceDisplay">🎓 Amount in account: 0 ETH</p>
+        </div>
+
+        <div class="form-controls">
+          <button id="connectButton" class="btn connect">Connect Wallet</button>
+
+          <input type="text" id="nameInput" placeholder="Enter student name" />
+          <input type="text" id="recipientAddress" placeholder="Recipient's wallet address" />
+          <input type="number" id="amountInput" placeholder="Amount in ETH" min="0" step="0.01"/>
+
+          <button id="donateButton" class="btn" disabled>🎁 Donate</button>
+          <button id="withdrawButton" class="btn" disabled>💸 Withdraw</button>
+          <button id="summaryButton" class="btn" disabled>📊 Last Donation Summary</button>
+          <div id="summaryResult" class="result"></div>
+
+          <button id="recipientsButton" class="btn" disabled>📜 Show All Donors</button>
+        </div>
+
+        <!-- Donor Table (for getAllDonors) -->
+        <div id="donorTable" class="result-table">
+          <h4>🧑‍🤝‍🧑 Donor Addresses</h4>
+          <ul id="donorList"></ul>
+        </div>
+
+        <!-- Optional: Recipient Table (if needed) -->
+        <div id="recipientTable" class="result-table">
+          <h4>🎓 Recipients & Amounts</h4>
+          <ul id="recipientList"></ul>
+        </div>
+
+        <div class="footer">
+          <h4>Thank you for supporting education 🙏</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="confetti" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999;"></canvas>
+</body>
+</html>
